@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="Samjot Singh, Senior Full-Stack Software Engineer">
+  <rect width="1200" height="240" rx="16" fill="#0b0f14"/>
+  <g stroke="#1b2733" stroke-width="1">
+    <path d="M0 60h1200M0 120h1200M0 180h1200M800 0v240M900 0v240M1000 0v240M1100 0v240"/>
+  </g>
+  <path d="M760 150h70l30-80 40 120 40-90 30 50h60l30-40 30 40h70" fill="none" stroke="#4cc2ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="118" fill="#e6edf3" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700">Samjot Singh</text>
+  <text x="66" y="166" fill="#8b9bab" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="24">Senior Full-Stack Software Engineer</text>
+</svg>
