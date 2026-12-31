@@ -1,6 +1,6 @@
 I'm a senior full-stack software engineer with seven years' experience. I build distributed systems, cloud infrastructure and AI-powered applications in Scala, Java, Python, TypeScript and React. I also work with Spring Boot, Angular, PostgreSQL, AWS, Docker and Kubernetes.
 
-My open-source projects look at what happens when a system gets more demand than it can serve: which failures outlast their cause, and who gets the capacity that is left.
+My open-source projects look at what happens when a system gets more demand than it can serve, and when a replica has not yet caught up with a write: which failures outlast their cause, who gets the capacity that is left, and whether a session can read its own write.
 
 ### loadwake: why systems stay down after the fault is fixed
 
@@ -34,6 +34,16 @@ A batch job and a chat product share one provider quota. In the simulator's defa
 The table is simulated. A [separate demo](https://github.com/singhsamjot/fairweir#see-it-on-your-machine) runs the gateway over HTTP against a mock provider. [CI](https://github.com/singhsamjot/fairweir/actions/workflows/ci.yml) checks formatting, runs every test, builds the JAR, and sends plain and streamed chat requests through a running container to that mock. It has not been run against a real provider yet.
 
 [Live lab](https://singhsamjot.github.io/fairweir/) · [How it works](https://github.com/singhsamjot/fairweir/blob/main/docs/how-it-works.md)
+
+### writemark: read your own writes on a PostgreSQL replica
+
+Asynchronous replicas lag. A session that writes and then reads can miss its own write if that read lands on a replica that has not replayed it yet. Proxies and libraries already fence those reads on WAL position. The idea is not new.
+
+[**writemark**](https://github.com/singhsamjot/writemark) is a Java JDBC library for read-your-writes on PostgreSQL replicas. After a commit it records the primary WAL insert position. Before a later read it waits until a replica has replayed that position, checks that the replica is the same cluster on the same timeline, and otherwise reads from the primary.
+
+This version has been tested against local PostgreSQL, not in production.
+
+[Repository](https://github.com/singhsamjot/writemark) · [Limits of this version](https://github.com/singhsamjot/writemark#limits-of-this-version)
 
 ### Contact
 
