@@ -53,7 +53,7 @@ A trace can be complete in the application and missing in the backend because a 
 
 [**dropaudit**](https://github.com/singhsamjot/dropaudit) replays an OTLP capture through pinned otelcol-contrib 0.167.0 and names the processor that dropped each missing span. The command accepts `action: copy` on the one traces routing connector and names every destination that exported a span.
 
-If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A span that matches no route, with no `default_pipelines`, was omitted by that pinned Collector and named as routing. Other connectors stay refused.
+If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A span that matches no route, with no `default_pipelines`, was omitted by that pinned Collector and named as routing. A route that depends on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. Other connectors stay refused.
 
 It does not explain SDK or backend loss. A capture does not diagnose a live cluster.
 
