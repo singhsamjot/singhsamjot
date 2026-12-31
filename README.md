@@ -51,9 +51,11 @@ This version has been tested against local PostgreSQL, not in production.
 
 A trace can be complete in the application and missing in the backend because a Collector dropped it. Operators already raise the log level, add a debug exporter, and replay a capture. The idea is not new.
 
-[**dropaudit**](https://github.com/singhsamjot/dropaudit) replays an OTLP capture through pinned otelcol-contrib 0.167.0 and names the processor that dropped each missing span. The command accepts `action: copy` on the one traces routing connector and names every destination that exported a span.
+[**dropaudit**](https://github.com/singhsamjot/dropaudit) replays an OTLP capture through pinned otelcol-contrib 0.167.0 and names the processor that dropped each missing span. The command accepts `action: copy` on the one traces routing connector and names every destination that exported a span. The command also audits one logs pipeline.
 
 If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A span that matches no route, with no `default_pipelines`, was omitted by that pinned Collector and named as routing. A route that depends on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. Other connectors stay refused.
+
+Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused. Logs routing and metrics stay uncovered.
 
 It does not explain SDK or backend loss. A capture does not diagnose a live cluster.
 
