@@ -4,16 +4,10 @@ My main open-source project starts from one question: why do systems stay down a
 
 ### Same system, same 12-second fault
 
-<a href="https://singhsamjot.github.io/loadwake/">
-  <picture>
-    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="chart/narrow-dark.svg">
-    <source media="(max-width: 767px)" srcset="chart/narrow-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="chart/wide-dark.svg">
-    <img src="chart/wide-light.svg" alt="Request success rate over 90 seconds for two versions of a checkout system. With unbudgeted retries, success falls to 0% during a 12 second fault and is still 0% when the run ends 63 seconds later. With retry budgets and deadlines, it is back to 100% within 5.3 seconds of the fault ending.">
-  </picture>
-</a>
+<a href="https://singhsamjot.github.io/loadwake/"><picture><source media="(prefers-color-scheme: dark)" srcset="chart/unbudgeted-dark.svg"><img src="chart/unbudgeted-light.svg" alt="Unbudgeted retries: request success falls from 100% to 0% during a 12 second fault and is still 0% when the run ends 63 seconds later. Peak amplification 4.0 times."></picture></a>
+<a href="https://singhsamjot.github.io/loadwake/"><picture><source media="(prefers-color-scheme: dark)" srcset="chart/budgeted-dark.svg"><img src="chart/budgeted-light.svg" alt="Retry budgets and deadlines: request success falls during the same fault and is back to 100% within 5.3 seconds of it ending. Peak amplification 1.7 times."></picture></a>
 
-The lines show the share of requests that succeed. Both runs have the same services, worker counts, traffic and fault. Only the retry, timeout, queue and deadline policies differ. Across 100 seeds, the [first design](https://github.com/singhsamjot/loadwake/blob/v0.2.0/examples/checkout.yaml) never recovered within the 90-second run, and the [second](https://github.com/singhsamjot/loadwake/blob/v0.2.0/examples/checkout-hardened.yaml) recovered every time.
+The lines show the share of requests that succeed. Both runs have the same services, worker counts, traffic and fault. Only the policies for retries, timeouts, queues, deadlines and circuit breaking differ. Across 100 seeds, the [first design](https://github.com/singhsamjot/loadwake/blob/v0.2.0/examples/checkout.yaml) never recovered within the 90-second run, and the [second](https://github.com/singhsamjot/loadwake/blob/v0.2.0/examples/checkout-hardened.yaml) recovered every time.
 
 ### loadwake
 

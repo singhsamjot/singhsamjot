@@ -23,8 +23,8 @@ const FAULT = { start: 15, end: 27 };
 const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
 
 const runs = [
-  { title: 'Unbudgeted retries', tone: 'bad', ...simulate('checkout.yaml') },
-  { title: 'Retry budgets and deadlines', tone: 'good', ...simulate('checkout-hardened.yaml') },
+  { title: 'Unbudgeted retries', tone: 'bad', file: 'unbudgeted', ...simulate('checkout.yaml') },
+  { title: 'Retry budgets and deadlines', tone: 'good', file: 'budgeted', ...simulate('checkout-hardened.yaml') },
 ].map((run) => ({
   ...run,
   outcome: run.verdict.recoveryMs === null ? `Still down ${run.simulation.duration / 1000 - FAULT.end} s later` : `Recovers within ${seconds(run.verdict.recoveryMs)}`,
@@ -36,16 +36,15 @@ const themes = {
   dark: { text: '#f0f6fc', muted: '#9198a1', grid: '#3d444d', fault: '#9198a1', bad: '#ff7b72', good: '#58a6ff' },
 };
 
-const layouts = {
-  wide: { width: 840, height: 270, panel: { width: 396, height: 270 }, at: [[0, 0], [444, 0]] },
-  narrow: { width: 380, height: 500, panel: { width: 380, height: 240 }, at: [[0, 0], [0, 260]] },
-};
+// One image per run, so they sit side by side on wide screens and stack on narrow ones.
+const width = 408;
+const height = 256;
 
-function panel(run, { width, height }, c) {
+function panel(run, c) {
   const left = 42;
-  const right = width - 6;
+  const right = width - 18;
   const top = 66;
-  const bottom = height - 30;
+  const bottom = height - 42;
   const span = run.simulation.duration / 1000;
   const x = (t) => +(left + (t / span) * (right - left)).toFixed(1);
   const y = (v) => +(bottom - v * (bottom - top)).toFixed(1);
@@ -69,14 +68,12 @@ function panel(run, { width, height }, c) {
     <path d="${line}" fill="none" stroke="${c[run.tone]}" stroke-width="2.5" stroke-linejoin="round"/>`;
 }
 
-for (const [layoutName, layout] of Object.entries(layouts)) {
-  for (const [themeName, colors] of Object.entries(themes)) {
-    const panels = runs.map((run, i) => `<g transform="translate(${layout.at[i].join(' ')})">${panel(run, layout.panel, colors)}\n  </g>`).join('\n  ');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${layout.width}" height="${layout.height}" viewBox="0 0 ${layout.width} ${layout.height}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-  <title>Request success rate over 90 seconds, with a 12 second fault</title>
-  ${panels}
+for (const run of runs) {
+  for (const [theme, colors] of Object.entries(themes)) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <title>${run.title}: request success rate over 90 seconds, with a 12 second fault</title>${panel(run, colors)}
 </svg>
 `;
-    writeFileSync(join(out, `${layoutName}-${themeName}.svg`), svg);
+    writeFileSync(join(out, `${run.file}-${theme}.svg`), svg);
   }
 }
