@@ -57,6 +57,18 @@ It does not explain SDK or backend loss. A capture does not diagnose a live clus
 
 [Repository](https://github.com/singhsamjot/dropaudit)
 
+### lateflag: a duplicate flagged after admission
+
+Two disconnected scanners can each admit the same ticket. Synchronization later names both admissions. The idea is not new.
+
+[**lateflag**](https://github.com/singhsamjot/lateflag) is a local command that applies one admission policy to a fixture and then syncs scanner journals. Run `python3 -m lateflag demo`.
+
+Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable.
+
+This is not a door app and has not been used at a real event.
+
+[Repository](https://github.com/singhsamjot/lateflag) · [Limits of this version](https://github.com/singhsamjot/lateflag#limits-of-this-version)
+
 ### Contact
 
 [Portfolio](https://singhsamjot.github.io/portfolio/) · [samjotsinghcode@gmail.com](mailto:samjotsinghcode@gmail.com) · [LinkedIn](https://www.linkedin.com/in/samjot-singh-43363b293/)
