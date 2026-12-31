@@ -45,6 +45,16 @@ This version has been tested against local PostgreSQL, not in production.
 
 [Repository](https://github.com/singhsamjot/writemark) · [Limits of this version](https://github.com/singhsamjot/writemark#limits-of-this-version)
 
+### dropaudit: which Collector processor dropped a missing span
+
+A trace can be complete in the application and missing in the backend because a Collector dropped it. Operators already raise the log level, add a debug exporter, and replay a capture. The idea is not new.
+
+[**dropaudit**](https://github.com/singhsamjot/dropaudit) replays an OTLP capture through pinned otelcol-contrib 0.167.0 and names the processor that dropped each missing span.
+
+It does not explain SDK or backend loss. A capture does not diagnose a live cluster.
+
+[Repository](https://github.com/singhsamjot/dropaudit)
+
 ### Contact
 
 [Portfolio](https://singhsamjot.github.io/portfolio/) · [samjotsinghcode@gmail.com](mailto:samjotsinghcode@gmail.com) · [LinkedIn](https://www.linkedin.com/in/samjot-singh-43363b293/)
