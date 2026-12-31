@@ -65,6 +65,8 @@ Two disconnected scanners can each admit the same ticket. Synchronization later 
 
 [**lateflag**](https://github.com/singhsamjot/lateflag) is a local command that applies one admission policy to a fixture and then syncs scanner journals. Run `python3 -m lateflag demo`.
 
+A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports.
+
 Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable.
 
 This is not a door app and has not been used at a real event.
