@@ -37,6 +37,6 @@ The table is simulated. A [separate demo](https://github.com/singhsamjot/fairwei
 
 ### Contact
 
-[samjotsinghcode@gmail.com](mailto:samjotsinghcode@gmail.com) · [LinkedIn](https://www.linkedin.com/in/samjot-singh-43363b293/)
+[Portfolio](https://singhsamjot.github.io/portfolio/) · [samjotsinghcode@gmail.com](mailto:samjotsinghcode@gmail.com) · [LinkedIn](https://www.linkedin.com/in/samjot-singh-43363b293/)
 
 BS in Computer Science, San Francisco State University
